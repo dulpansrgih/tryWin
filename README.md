@@ -14,7 +14,17 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3123](http://localhost:3123) with your browser to see the landing page. The main project API runs separately at `http://localhost:3000`.
+
+## Tray Windows API
+
+The landing page is a UI project. License verification, release metadata, activation, and account data are handled by the main project API.
+
+- Local development defaults to `http://localhost:3000`.
+- For deployments, set `NEXT_PUBLIC_TRAY_WINDOWS_API_ORIGIN` to the main API origin when building the landing page.
+- Configure `TRAY_WINDOWS_LANDING_ORIGINS` on the main project with this landing page's exact origin to allow browser requests.
+- Set `NEXT_PUBLIC_GITHUB_REPO` on the main project to `owner/repository` when building/deploying it to enable release metadata. Without it, the release endpoint returns HTTP 502 and the download button remains disabled.
+- Dashboard and contact links are built from the same API origin; no separate dashboard/contact URL settings are needed.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

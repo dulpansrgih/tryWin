@@ -7,7 +7,6 @@ import {
   BookOpen,
   CheckSquare,
   StickyNote,
-  Cpu,
   Layers,
   Sparkles,
   ArrowDownRight,
@@ -18,20 +17,18 @@ import {
   Pin,
   Volume2,
   ChevronUp,
-  Sliders,
   Check,
   RefreshCw,
   ExternalLink,
-  Shield,
   Cloud,
   Maximize2,
   Minus,
   X,
-  Image as ImageIcon,
   Palette,
   Eye,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { getTrayWindowsApiUrl } from "@/lib/tray-windows-api";
 
 type ActiveTab = "network" | "journal" | "tasks" | "sticky" | "wallpaper";
 
@@ -121,7 +118,7 @@ export function TrayDemo() {
     },
     {
       id: 3,
-      text: "Release v1.2.0 build x64 siap dipublish ke GitHub Release.",
+      text: "Widget jaringan menampilkan trafik download dan upload.",
       time: "08:15 WIB",
       tag: "Release",
     },
@@ -140,7 +137,7 @@ export function TrayDemo() {
   // Sticky Note state
   const [stickyColor, setStickyColor] = useState<"amber" | "blue" | "emerald" | "pink">("amber");
   const [stickyText, setStickyText] = useState(
-    "📌 Shortcut Cepat Windows:\n• Win + Shift + N: Monitor Jaringan\n• Win + Shift + J: Tulis Jurnal\n• Win + Shift + S: Sticky Baru\n• Win + Shift + W: Ganti Wallpaper"
+    "📌 Shortcut Cepat Windows:\n• Win + Shift + J: Buka catatan cepat"
   );
   const [isPinned, setIsPinned] = useState(true);
 
@@ -232,7 +229,7 @@ export function TrayDemo() {
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Tray Windows App</span>
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono">
-                C# Native AOT
+                C# .NET 10
               </span>
             </div>
           </div>
@@ -242,17 +239,17 @@ export function TrayDemo() {
               onClick={handleSyncToDashboard}
               disabled={isSyncing}
               className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-blue-600 transition-colors"
-              title="Sinkronkan data dengan cloud"
+              title="Simulasi visual; tombol ini tidak mengirim data"
             >
               <RefreshCw className={`w-3 h-3 ${isSyncing ? "animate-spin text-blue-500" : ""}`} />
-              <span>{isSyncing ? "Syncing..." : "Cloud Sync"}</span>
+              <span>{isSyncing ? "Demo..." : "Demo Sync"}</span>
             </button>
 
             <span className="px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-[10px]">
-              RAM: 21.4 MB
+              Pratinjau UI
             </span>
             <span className="px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-[10px]">
-              CPU: 0.1%
+              Data simulasi
             </span>
           </div>
         </div>
@@ -262,7 +259,7 @@ export function TrayDemo() {
           <div className="px-4 py-2 bg-emerald-500 text-white text-xs font-semibold flex items-center justify-between animate-in slide-in-from-top duration-200">
             <span className="flex items-center gap-2">
               <Check className="w-4 h-4 stroke-[3]" />
-              Data Jurnal & Task berhasil disinkronkan ke cloud backup!
+              Ini pratinjau demo. Sinkronisasi nyata berjalan di aplikasi desktop dengan lisensi aktif.
             </span>
           </div>
         )}
@@ -335,20 +332,6 @@ export function TrayDemo() {
             <span>{t("demo.tab_sticky")}</span>
           </button>
 
-          <button
-            onClick={() => setActiveTab("wallpaper")}
-            className={`flex items-center gap-2 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold transition-all border-b-2 shrink-0 ${
-              activeTab === "wallpaper"
-                ? "border-purple-600 text-purple-600 dark:text-purple-400 bg-white dark:bg-slate-900 shadow-xs"
-                : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
-            }`}
-          >
-            <Palette className="w-4 h-4 text-purple-500" />
-            <span>Wallpaper Estetik</span>
-            <span className="px-1.5 py-0.2 rounded text-[10px] bg-purple-100 dark:bg-purple-950/70 text-purple-600 dark:text-purple-400 font-semibold">
-              Fitur Baru
-            </span>
-          </button>
         </div>
 
         {/* Main Stage Area */}
@@ -611,7 +594,7 @@ export function TrayDemo() {
                 />
 
                 <div className="pt-2 text-[10px] opacity-70 flex items-center justify-between">
-                  <span>Auto-saved ke disk lokal</span>
+                  <span>Pratinjau interaktif; perubahan tidak disimpan</span>
                   <span>{isPinned ? "📌 Always On Top" : "Standard"}</span>
                 </div>
               </div>
@@ -622,7 +605,7 @@ export function TrayDemo() {
                     Kustomisasi Sticky Notes
                   </h4>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Setiap sticky note berjalan sebagai floating window transparan yang menempel di desktop Windows Anda tanpa mengganggu aplikasi yang sedang aktif.
+                    Catatan mengambang dapat ditampilkan di desktop tanpa menggantikan papan tugas.
                   </p>
                 </div>
 
@@ -653,10 +636,10 @@ export function TrayDemo() {
 
                 <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-1">
                   <div className="font-semibold text-slate-800 dark:text-slate-200">
-                    Fitur Pro (Tersedia dengan License Key):
+                    Fitur aplikasi:
                   </div>
-                  <div>• Jumlah sticky notes tak terbatas di beberapa monitor</div>
-                  <div>• Sinkronisasi otomatis ke akun cloud</div>
+                  <div>• Satu catatan mengambang</div>
+                  <div>• Sinkronisasi tugas dan catatan tersedia setelah lisensi aktif</div>
                 </div>
               </div>
             </div>
@@ -865,19 +848,8 @@ export function TrayDemo() {
                       <span>Buat Sticky Note Baru</span>
                     </button>
 
-                    <button
-                      onClick={() => {
-                        setActiveTab("wallpaper");
-                        setTrayMenuOpen(false);
-                      }}
-                      className="w-full px-3 py-2 text-left rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-purple-700 dark:text-purple-300 flex items-center gap-2.5 font-semibold"
-                    >
-                      <Palette className="w-4 h-4 text-purple-500" />
-                      <span>Ganti Wallpaper Estetik</span>
-                    </button>
-
                     <a
-                      href={process.env.NEXT_PUBLIC_DASHBOARD_URL || "https://dulpansr.co/dashboard"}
+                      href={getTrayWindowsApiUrl("/dashboard/lisensi")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full px-3 py-2 text-left rounded-xl bg-blue-50/70 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 flex items-center justify-between"
@@ -891,8 +863,8 @@ export function TrayDemo() {
                   </div>
 
                   <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400 px-3 flex items-center justify-between">
-                    <span>Global Hotkey: <code>Win+Shift+N</code></span>
-                    <span>v1.2.0</span>
+                    <span>Global Hotkey: <code>Win+Shift+J</code></span>
+                    <span>v0.1.0</span>
                   </div>
                 </div>
               )}

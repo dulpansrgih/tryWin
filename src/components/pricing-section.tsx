@@ -3,44 +3,64 @@
 import React, { useState } from "react";
 import { Check, Sparkles, Key, Download, ArrowRight, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { getTrayWindowsApiUrl } from "@/lib/tray-windows-api";
 
 export function PricingSection() {
   const { t } = useLanguage();
   const [licenseInput, setLicenseInput] = useState("");
-  const [activated, setActivated] = useState(false);
   const [activating, setActivating] = useState(false);
+  const [verification, setVerification] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
-  const dashboardUrl = process.env.NEXT_PUBLIC_DASHBOARD_URL || "https://dulpansr.co/dashboard";
-
-  const handleSimulateActivation = (e: React.FormEvent) => {
+  const handleVerifyLicense = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!licenseInput.trim()) return;
+    setVerification(null);
+    if (!licenseInput.trim()) {
+      setVerification({ type: "error", message: "Masukkan key lisensi terlebih dahulu." });
+      return;
+    }
+
     setActivating(true);
-    setTimeout(() => {
+    try {
+      const response = await fetch(getTrayWindowsApiUrl("/api/prjRelase/tray-windows/verify"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ license_key: licenseInput }),
+      });
+      if (!response.headers.get("content-type")?.includes("application/json")) {
+        throw new Error("API proyek utama belum terhubung. Atur NEXT_PUBLIC_TRAY_WINDOWS_API_ORIGIN saat build landing.");
+      }
+      const data = await response.json() as { valid?: boolean; error?: string };
+      if (!response.ok) throw new Error(data.error ?? "Status lisensi belum dapat diperiksa.");
+      setVerification(data.valid
+        ? { type: "success", message: "Key lisensi aktif dan dapat digunakan pada aplikasi desktop." }
+        : { type: "error", message: "Key belum aktif atau belum ditautkan ke akun. Periksa kembali statusnya." });
+    } catch (error) {
+      setVerification({
+        type: "error",
+        message: error instanceof Error ? error.message : "Status lisensi belum dapat diperiksa.",
+      });
+    } finally {
       setActivating(false);
-      setActivated(true);
-    }, 700);
+    }
   };
 
   const freeFeatures = [
-    "Tray Network Meter (Download & Upload live)",
-    "Desktop Journal Lokal (Auto-save)",
-    "Hingga 3 Sticky Notes aktif bersamaan",
-    "Daftar Task & To-Do Harian standar",
+    "Widget kecepatan download dan upload di atas taskbar",
+    "Satu catatan mengambang dengan cache lokal DPAPI",
+    "Papan tugas dengan kartu yang dapat diurutkan",
+    "Kartu tugas pilihan dapat dipindah di desktop",
+    "Timer fokus Pomodoro 25/5 dan monitor CPU/memori",
     "Dukungan Windows 10 & 11 (64-bit)",
-    "Pembaruan otomatis via GitHub Releases",
+    "Pemeriksaan ping opsional (nonaktif secara default)",
   ];
 
   const proFeatures = [
-    "Semua fitur di paket Community Free",
-    "Unlimited Sticky Notes tanpa batasan",
-    "Multi-Window Floating Overlay",
-    "Sinkronisasi Cloud & Backup Otomatis",
-    "Penyimpanan Enkripsi AES-256",
-    "Pengaturan Global Hotkeys (Shortcut Kustom)",
-    "Diagnostik Jaringan Lanjutan & Riwayat Ping",
-    "License Key berlaku seumur hidup (Lifetime)",
-    "Dukungan prioritas & akses build beta",
+    "Semua fitur desktop yang tersedia saat ini",
+    "Satu perangkat per key; admin dapat mereset aktivasi",
+    "Sinkronisasi tugas dan catatan ke akun",
+    "Cache lokal dan token perangkat dienkripsi dengan DPAPI",
+    "Toleransi offline lisensi hingga 7 hari setelah verifikasi",
+    "Key diterbitkan admin; pembelian online belum tersedia",
   ];
 
   return (
@@ -68,7 +88,7 @@ export function PricingSection() {
                   {t("pricing.free_name")}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                  Open Source
+                  Paket Dasar
                 </span>
               </div>
 
@@ -129,12 +149,9 @@ export function PricingSection() {
                   <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100">
                     {t("pricing.pro_price")}
                   </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 line-through">
-                    Rp 149.000
-                  </span>
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  {t("pricing.pro_period")} • Termasuk semua update masa depan
+                  {t("pricing.pro_period")}
                 </div>
               </div>
 
@@ -154,7 +171,7 @@ export function PricingSection() {
 
             <div className="pt-8">
               <a
-                href={dashboardUrl}
+                href={getTrayWindowsApiUrl("/dashboard/lisensi")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-lg shadow-blue-500/25 transition-all group"
@@ -163,6 +180,9 @@ export function PricingSection() {
                 <span>{t("pricing.pro_btn")}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </a>
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                Pembelian online belum tersedia. Key diterbitkan admin dan ditautkan ke akun melalui portal.
+              </p>
             </div>
           </div>
         </div>
@@ -177,31 +197,38 @@ export function PricingSection() {
             Masukkan kode lisensi untuk memvalidasi status perangkat Anda.
           </p>
 
-          <form onSubmit={handleSimulateActivation} className="flex gap-2">
+          <form onSubmit={handleVerifyLicense} className="flex gap-2">
             <input
               type="text"
-              placeholder="Contoh: TRAY-PRO-XXXX-YYYY-ZZZZ"
+              placeholder="TRAY-PRO-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
               value={licenseInput}
-              onChange={(e) => setLicenseInput(e.target.value)}
+              onChange={(e) => {
+                setLicenseInput(e.target.value.toUpperCase());
+                setVerification(null);
+              }}
               className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-900 dark:text-slate-100 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <button
               type="submit"
-              disabled={activating}
+              disabled={activating || !licenseInput.trim()}
               className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-all disabled:opacity-50"
             >
               {activating ? "Memverifikasi..." : "Verifikasi Key"}
             </button>
           </form>
 
-          {activated && (
-            <div className="mt-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300 flex items-center justify-between animate-in fade-in">
+          {verification && (
+            <div
+              role={verification.type === "error" ? "alert" : "status"}
+              className={`mt-3 p-3 rounded-xl border text-xs ${
+                verification.type === "success"
+                  ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300"
+                  : "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300"
+              }`}
+            >
               <span className="flex items-center gap-1.5 font-medium">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                License Key Valid! Fitur Pro Aktif seumur hidup.
-              </span>
-              <span className="text-[10px] bg-emerald-200/60 dark:bg-emerald-900/60 px-2 py-0.5 rounded font-mono">
-                Lifetime
+                {verification.type === "success" && <ShieldCheck className="w-4 h-4 text-emerald-600" />}
+                {verification.message}
               </span>
             </div>
           )}

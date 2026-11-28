@@ -1,19 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { BookOpen, Terminal, Keyboard, Shield, HardDrive, Check, Copy, ExternalLink } from "lucide-react";
+import { BookOpen, Terminal, Keyboard, HardDrive, Check } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 
 export function DocsSection() {
   const { t } = useLanguage();
   const [activeDocTab, setActiveDocTab] = useState<"quickstart" | "hotkeys" | "build" | "storage">("quickstart");
-  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
-
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedCmd(text);
-    setTimeout(() => setCopiedCmd(null), 2000);
-  };
 
   return (
     <section id="docs" className="py-24 relative overflow-hidden border-t border-slate-200 dark:border-slate-800 scroll-mt-16">
@@ -93,7 +86,7 @@ export function DocsSection() {
                     Langkah Memulai Tray Windows App
                   </h4>
                   <p className="text-slate-600 dark:text-slate-400">
-                    Aplikasi ini dirancang *standalone* (portabel) atau melalui installer otomatis tanpa dependensi eksternal.
+                    Aplikasi tersedia sebagai executable Windows x64 self-contained. Saat ini belum tersedia installer MSI.
                   </p>
                 </div>
 
@@ -104,7 +97,7 @@ export function DocsSection() {
                     </div>
                     <div className="font-bold text-slate-900 dark:text-slate-100">Download Executable</div>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Unduh file <code>TrayWindowsApp-Setup-x64.exe</code> dari tombol unduh resmi rilis GitHub.
+                      Unduh executable x64 dari tombol unduh setelah aset rilis tersedia melalui API proyek utama.
                     </p>
                   </div>
 
@@ -144,15 +137,6 @@ export function DocsSection() {
                 <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
                   <div className="p-3.5 flex items-center justify-between bg-white dark:bg-slate-900">
                     <span className="font-medium text-slate-800 dark:text-slate-200">
-                      Buka Flyout Monitor Jaringan
-                    </span>
-                    <kbd className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-700 dark:text-slate-300 shadow-xs">
-                      Win + Shift + N
-                    </kbd>
-                  </div>
-
-                  <div className="p-3.5 flex items-center justify-between bg-white dark:bg-slate-900">
-                    <span className="font-medium text-slate-800 dark:text-slate-200">
                       Tulis Catatan Jurnal Cepat
                     </span>
                     <kbd className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-700 dark:text-slate-300 shadow-xs">
@@ -160,23 +144,6 @@ export function DocsSection() {
                     </kbd>
                   </div>
 
-                  <div className="p-3.5 flex items-center justify-between bg-white dark:bg-slate-900">
-                    <span className="font-medium text-slate-800 dark:text-slate-200">
-                      Buat Sticky Note Desktop Baru
-                    </span>
-                    <kbd className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-700 dark:text-slate-300 shadow-xs">
-                      Win + Shift + S
-                    </kbd>
-                  </div>
-
-                  <div className="p-3.5 flex items-center justify-between bg-white dark:bg-slate-900">
-                    <span className="font-medium text-slate-800 dark:text-slate-200">
-                      Buka Checklist Tugas Harian
-                    </span>
-                    <kbd className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-700 dark:text-slate-300 shadow-xs">
-                      Win + Shift + T
-                    </kbd>
-                  </div>
                 </div>
               </div>
             )}
@@ -188,20 +155,14 @@ export function DocsSection() {
                   Kompilasi Mandiri dari Source Code
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 mb-3">
-                  Prasyarat: .NET SDK 8.0 atau lebih tinggi dan Windows 10/11 64-bit.
+                  Prasyarat: .NET SDK 10 dan Windows 10/11 64-bit.
                 </p>
 
                 <div className="space-y-3 font-mono text-xs">
                   <div className="p-4 rounded-2xl bg-slate-950 text-slate-200 relative group border border-slate-800">
-                    <div className="text-slate-500 mb-1"># 1. Clone repository project</div>
-                    <div className="text-emerald-400">git clone https://github.com/developer/tray-windows-app.git</div>
-                    <div className="text-emerald-400">cd tray-windows-app</div>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-slate-950 text-slate-200 relative group border border-slate-800">
-                    <div className="text-slate-500 mb-1"># 2. Build Single File Executable dengan Native AOT</div>
+                    <div className="text-slate-500 mb-1"># Build executable self-contained Windows x64</div>
                     <div className="text-emerald-400">
-                      dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
+                      dotnet publish desktop\tray-windows\TrayWindows.App.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
                     </div>
                   </div>
                 </div>
@@ -215,21 +176,21 @@ export function DocsSection() {
                   Penyimpanan Lokal & Kebijakan Privasi
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Aplikasi ini mengusung prinsip <strong>Local-First</strong>. Catatan jurnal, task, dan sticky notes Anda disimpan di direktori lokal komputer pengguna:
+                  Cache tugas, catatan, lisensi, dan token perangkat disimpan secara lokal dengan perlindungan DPAPI Windows:
                 </p>
 
                 <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 font-mono text-xs text-slate-800 dark:text-slate-200">
-                  %LOCALAPPDATA%\TrayWindowsApp\storage.db
+                  %LOCALAPPDATA%\Dulpansr\TrayWindows\state.dat
                 </div>
 
                 <div className="space-y-2 text-xs text-slate-600 dark:text-slate-400 pt-2">
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-emerald-500" />
-                    <span>Tidak ada pelacakan data pribadi atau telemetry tersembunyi.</span>
+                    <span>Sinkronisasi akun memerlukan lisensi aktif dan koneksi ke API proyek utama.</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-emerald-500" />
-                    <span>Enkripsi file lokal menggunakan standar Windows DPAPI / AES.</span>
+                    <span>Data cloud disimpan di server dan belum menggunakan enkripsi end-to-end.</span>
                   </div>
                 </div>
               </div>

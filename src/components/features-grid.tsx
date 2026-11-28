@@ -7,23 +7,15 @@ import {
   CheckSquare,
   StickyNote,
   Cpu,
-  Cloud,
   Zap,
   Code,
   CheckCircle2,
-  Terminal,
   ShieldCheck,
   Timer,
-  Sliders,
-  Layers,
-  BellRing,
   Gauge,
 } from "lucide-react";
-import { useLanguage } from "@/lib/i18n";
 
 export function FeaturesGrid() {
-  const { t } = useLanguage();
-
   const features = [
     {
       icon: Activity,
@@ -31,23 +23,23 @@ export function FeaturesGrid() {
       badge: "Real-time Telemetry",
       title: "Tray Bandwidth Barometer",
       description:
-        "Memantau kecepatan download, upload, dan throughput jaringan secara dinamis langsung pada ikon tray Windows tanpa perlu membuka Task Manager.",
+        "Widget di atas taskbar menampilkan kecepatan download dan upload; tooltip ikon tray juga menunjukkan trafik terkini.",
     },
     {
       icon: Gauge,
       color: "text-rose-500 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-900/60",
-      badge: "Ping & Loss Alert",
-      title: "Latensi & Packet Loss Detector",
+      badge: "Optional Ping Check",
+      title: "Status Koneksi & Ping",
       description:
-        "Memantau stabilitas koneksi internet secara kontinu. Memberikan peringatan instan jika latensi melonjak atau terjadi degradasi jaringan ISP Anda.",
+        "Ping ke 1.1.1.1 dapat diaktifkan secara opsional dan tidak berjalan sebelum Anda menyalakannya.",
     },
     {
       icon: BookOpen,
       color: "text-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200 dark:border-indigo-900/60",
-      badge: "Markdown & Encrypted",
+      badge: "DPAPI Local Cache",
       title: "Desktop Journal & Memo Cepat",
       description:
-        "Simpan ide pemrograman, progress harian, atau rangkuman meeting dengan shortcut global (Win + Shift + J). Dilengkapi enkripsi lokal DPAPI/AES-256.",
+        "Catatan disimpan dalam cache lokal terenkripsi DPAPI dan disinkronkan saat lisensi aktif. Buka dengan Win + Shift + J.",
     },
     {
       icon: CheckSquare,
@@ -55,15 +47,15 @@ export function FeaturesGrid() {
       badge: "Focus Checklist",
       title: "Minimalist Task Tracker",
       description:
-        "Kelola tugas penting harian dalam checklist minimalis yang siap dipanggil kapan saja tanpa mengganggu fokus kerja atau memakan banyak layar.",
+        "Urutkan tugas dengan menyeret kartu di papan dan sematkan tugas pilihan sebagai kartu di desktop.",
     },
     {
       icon: StickyNote,
       color: "text-amber-500 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900/60",
       badge: "Always-on-Top",
-      title: "Floating Multi-Screen Sticky Notes",
+      title: "Floating Sticky Note",
       description:
-        "Catatan tempel mengambang dengan pengatur transparansi (10% - 100%), pin Always-on-Top, dan multi-monitor support yang nyaman di mata.",
+        "Satu catatan mengambang yang dapat dipindah, memakai Always-on-Top dan pengatur transparansi.",
     },
     {
       icon: Timer,
@@ -71,7 +63,7 @@ export function FeaturesGrid() {
       badge: "Productivity",
       title: "Integrated Focus Pomodoro",
       description:
-        "Timer fokus 25/5 menit yang terpasang di tray menu untuk membantu Anda mempertahankan alur kerja intensif tanpa aplikasi tambahan.",
+        "Timer fokus 25 menit dan istirahat 5 menit tersedia dari jendela aplikasi desktop.",
     },
     {
       icon: Cpu,
@@ -79,15 +71,15 @@ export function FeaturesGrid() {
       badge: "Low Footprint",
       title: "Hardware & Memory Glance",
       description:
-        "Pantau beban CPU dan memori RAM komputer Anda secara selayang pandang dengan pembacaan sensor Win32 yang sangat akurat dan hemat daya.",
+        "Lihat pembacaan CPU, memori, dan trafik jaringan langsung dari jendela aplikasi desktop.",
     },
     {
       icon: ShieldCheck,
       color: "text-teal-500 bg-teal-50 dark:bg-teal-950/60 border-teal-200 dark:border-teal-900/60",
-      badge: "100% Local-First",
-      title: "Privasi Tanpa Telemetri",
+      badge: "Lokal + Sinkronisasi Akun",
+      title: "Kontrol Data & Privasi",
       description:
-        "Semua data jurnal, task, dan sticky notes Anda tersimpan secara lokal di mesin Anda. Tidak ada pelacakan, analytics invasif, atau iklan.",
+        "Cache lokal dan token dilindungi DPAPI. Tugas serta catatan disinkronkan saat lisensi aktif; tidak ada telemetry tersembunyi atau iklan.",
     },
   ];
 
@@ -139,33 +131,33 @@ export function FeaturesGrid() {
           })}
         </div>
 
-        {/* Merged C# Native Architecture Showcase */}
+        {/* Current desktop implementation */}
         <div className="mt-14 rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-8 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-900/60 mb-3">
                 <Code className="w-3.5 h-3.5" />
-                Fondasi Arsitektur C# Native AOT
+                Aplikasi Desktop Windows
               </div>
               <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
-                Performa Ekstrim Tanpa Beban Runtime
+                Dibangun dengan C# dan Windows Forms
               </h3>
               <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Tray Windows App dikompilasi menggunakan C# dengan opsi Native AOT (Ahead-of-Time). Semua proses rendering berbasis Win32 asli Windows tanpa overhead browser engine seperti Electron.
+                Aplikasi berjalan sebagai proses desktop mandiri, dengan ikon tray, papan tugas, kartu tugas desktop, dan widget pemantauan jaringan.
               </p>
 
               <div className="mt-6 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <span><strong>Win32 NotifyIcon API:</strong> Berjalan senyap di pojok kanan taskbar tanpa window browser terbuka.</span>
+                  <span><strong>Ikon area notifikasi Windows:</strong> Aplikasi dapat dibuka dari tray tanpa browser.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <span><strong>Direct Network Polling:</strong> Membaca bytes in/out langsung lewat Windows Network Information API.</span>
+                  <span><strong>Pemantauan jaringan:</strong> Widget menampilkan trafik download dan upload saat aplikasi berjalan.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                  <span><strong>Global Hotkeys:</strong> Shortcut keyboard tingkat OS yang merespon instan dalam hitungan milidetik.</span>
+                  <span><strong>Shortcut jurnal:</strong> Gunakan Win + Shift + J untuk membuka catatan cepat.</span>
                 </div>
               </div>
             </div>
@@ -175,17 +167,17 @@ export function FeaturesGrid() {
               <div className="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  TrayWindowsApp.csproj (Native AOT)
+                  TrayWindows.App.csproj
                 </span>
-                <span>net8.0-windows</span>
+                <span>net10.0-windows</span>
               </div>
               <div className="p-5 space-y-2 text-[11px] leading-relaxed text-slate-300 overflow-x-auto">
-                <div className="text-slate-500">&lt;!-- Single File Native Executable --&gt;</div>
-                <div className="text-blue-300">&lt;PublishAot&gt;<span className="text-emerald-400">true</span>&lt;/PublishAot&gt;</div>
+                <div className="text-slate-500">&lt;!-- Windows Forms desktop application --&gt;</div>
+                <div className="text-blue-300">&lt;UseWindowsForms&gt;<span className="text-emerald-400">true</span>&lt;/UseWindowsForms&gt;</div>
                 <div className="text-blue-300">&lt;PublishSingleFile&gt;<span className="text-emerald-400">true</span>&lt;/PublishSingleFile&gt;</div>
-                <div className="pt-2 text-slate-500"># Command Build Release:</div>
-                <div className="text-indigo-300 font-semibold">$ dotnet publish -c Release -r win-x64</div>
-                <div className="text-slate-400 text-[10px]">Alokasi RAM: ~21.4 MB | CPU Idle: 0.1%</div>
+                <div className="pt-2 text-slate-500"># Runtime target:</div>
+                <div className="text-indigo-300 font-semibold">Windows 10/11 · x64</div>
+                <div className="text-slate-400 text-[10px]">Kebutuhan resource bergantung pada perangkat dan beban kerja.</div>
               </div>
             </div>
           </div>

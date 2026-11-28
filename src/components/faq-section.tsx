@@ -11,23 +11,23 @@ export function FaqSection() {
   const faqs = [
     {
       q: "Apakah pengguna harus menginstal .NET Runtime terlebih dahulu?",
-      a: "Tidak perlu. Hasil build C# dikompilasi secara self-contained (Single-File Executable) atau Native AOT, sehingga semua dependensi .NET sudah dikemas di dalam file TrayWindowsApp.exe.",
+      a: "Tidak perlu untuk paket self-contained. Aplikasi desktop menggunakan Windows Forms .NET 10 dan bukan Native AOT.",
     },
     {
       q: "Bagaimana cara kerja aktivasi License Key?",
-      a: "License Key dapat diperoleh melalui portal akun resmi. Cukup masukkan serial key yang valid pada aplikasi desktop untuk membuka seluruh fitur Pro seumur hidup tanpa biaya langganan bulanan.",
+      a: "Key diterbitkan admin dan ditautkan ke akun melalui portal akun. Masukkan key pada aplikasi desktop; satu key aktif pada satu perangkat. Verifikasi online memiliki toleransi offline maksimal tujuh hari.",
     },
     {
       q: "Bagaimana cara kerja tombol Download yang terhubung ke GitHub Release?",
-      a: "Tombol download di landing page ini menggunakan GitHub REST API. Saat Anda mem-publish rilis baru di GitHub Releases, landing page ini secara otomatis mendeteksi versi terbaru, ukuran file, tanggal rilis, dan menyajikan file installer .exe atau .zip yang paling mutakhir.",
+      a: "Landing page meminta metadata rilis kepada API proyek utama. Rilis hanya muncul setelah repository GitHub dikonfigurasi dan memiliki release publik.",
     },
     {
       q: "Apa perbedaan antara Paket Free dan License Key (Pro)?",
-      a: "Paket Free (Community) mencakup monitor jaringan tray, sticky notes lokal (hingga 3 catatan), dan to-do list harian. Sedangkan Paket Pro (License Key) memberikan sticky notes tak terbatas, diagnostik latensi ping mendalam, serta pencadangan cloud yang aman.",
+      a: "Fitur dasar menyimpan data secara lokal. Lisensi mengaktifkan perangkat dan sinkronisasi tugas serta catatan ke akun. Pembelian online dan fitur paket tambahan belum tersedia.",
     },
     {
       q: "Berapa kapasitas RAM dan CPU yang digunakan oleh aplikasi di background?",
-      a: "Aplikasi ini dirancang ultra-ringan dengan C#. Penggunaan RAM startup hanya berkisar 20 - 25 MB dan pemakaian CPU idle sekitar 0.1%. Sangat efisien dibandingkan aplikasi desktop berbasis Electron.",
+      a: "Penggunaan RAM dan CPU bergantung pada perangkat serta aktivitas aplikasi. Nilai CPU, memori, dan trafik dibaca langsung pada dashboard desktop.",
     },
     {
       q: "Apakah aplikasi mendukung Windows 10 dan Windows 11?",

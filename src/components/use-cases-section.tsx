@@ -17,21 +17,21 @@ export function UseCasesSection() {
       color: "text-rose-500 bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-900/60",
       role: "Gamer & Streamer",
       scenario:
-        "Mengetahui lonjakan ping dan packet loss jaringan secara real-time lewat tray bar tanpa harus membuka task manager yang memakan resource rendering GPU.",
+        "Melihat trafik download dan upload dari widget jaringan, dengan pemeriksaan ping opsional saat dibutuhkan.",
     },
     {
       icon: Feather,
       color: "text-amber-500 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-900/60",
       role: "Content Creator & Writer",
       scenario:
-        "Menempelkan sticky note transparan di atas jendela browser untuk mencatat outline naskah dan mengaktifkan focus timer Pomodoro agar tidak terdistraksi.",
+        "Mencatat ide dan mengatur tugas di papan, lalu menampilkan tugas pilihan sebagai kartu di desktop.",
     },
     {
       icon: BatteryCharging,
       color: "text-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-900/60",
       role: "Pengguna Laptop & Minimalis",
       scenario:
-        "Menghemat daya baterai laptop secara signifikan. Berjalan di latar belakang dengan alokasi RAM hanya 21 MB dan penggunaan CPU idle 0.1%.",
+        "Menjaga catatan dan tugas tetap tersusun, dengan aplikasi yang dapat diakses dari area notifikasi Windows.",
     },
   ];
 

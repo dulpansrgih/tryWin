@@ -1,17 +1,17 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { Activity, MessageSquare, ExternalLink, ShieldCheck } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import { useLanguage } from "@/lib/i18n";
+import { getTrayWindowsApiUrl } from "@/lib/tray-windows-api";
 
 export function Footer() {
   const { t } = useLanguage();
   const currentYear = 2026;
 
-  const dashboardUrl = process.env.NEXT_PUBLIC_DASHBOARD_URL || "https://dulpansr.co/dashboard";
-  const contactUrl = process.env.NEXT_PUBLIC_CONTACT_URL || "https://dulpansr.co/contact";
+  const dashboardUrl = getTrayWindowsApiUrl("/dashboard/lisensi");
+  const contactUrl = getTrayWindowsApiUrl("/contact");
 
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md pt-16 pb-12">
@@ -28,7 +28,7 @@ export function Footer() {
                 <div className="font-bold text-base text-slate-900 dark:text-slate-100 flex items-center gap-2">
                   <span>Tray Windows App</span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono">
-                    v1.2.0
+                    v0.1.0
                   </span>
                 </div>
                 <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -44,9 +44,6 @@ export function Footer() {
             <div className="flex items-center gap-2 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
               <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono">
                 Win 10 & 11 (64-bit)
-              </span>
-              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono">
-                MIT License
               </span>
             </div>
           </div>
@@ -174,7 +171,7 @@ export function Footer() {
             <span>•</span>
             <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Native AOT Verified x64</span>
+              <span>.NET 10 • Windows x64</span>
             </span>
           </div>
         </div>

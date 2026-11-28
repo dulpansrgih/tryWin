@@ -5,22 +5,15 @@ import { Header } from "@/components/header";
 import { DownloadButton } from "@/components/download-button";
 import { TrayDemo } from "@/components/tray-demo";
 import { FeaturesGrid } from "@/components/features-grid";
-import { WallpaperSection } from "@/components/wallpaper-section";
-import { ComparisonSection } from "@/components/comparison-section";
 import { UseCasesSection } from "@/components/use-cases-section";
-import { TestimonialsSection } from "@/components/testimonials-section";
 import { DocsSection } from "@/components/docs-section";
 import { PricingSection } from "@/components/pricing-section";
 import { FaqSection } from "@/components/faq-section";
 import { Footer } from "@/components/footer";
 import {
-  Activity,
-  Download,
-  Monitor,
   Terminal,
   Shield,
   Zap,
-  ArrowRight,
   CheckCircle2,
   Sparkles,
   ChevronDown,
@@ -28,7 +21,7 @@ import {
 import { useLanguage } from "@/lib/i18n";
 
 export default function Home() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -47,7 +40,7 @@ export default function Home() {
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{t("hero.badge")}</span>
                 <span className="text-slate-400 dark:text-slate-600">•</span>
-                <span className="font-mono">v1.2.0</span>
+                <span className="font-mono">v0.1.0</span>
               </div>
 
               {/* Main Headline */}
@@ -71,12 +64,12 @@ export default function Home() {
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
                   <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Bebas Malware / Open Source
+                    Build desktop mandiri
                   </span>
                   <span>•</span>
                   <span>Windows 10 / 11 (64-bit)</span>
                   <span>•</span>
-                  <span>C# Native AOT (&lt; 25 MB RAM)</span>
+                  <span>C# .NET 10 • Windows x64</span>
                 </div>
               </div>
 
@@ -138,17 +131,8 @@ export default function Home() {
         {/* FITUR SECTION (With Merged Native C# Architecture) */}
         <FeaturesGrid />
 
-        {/* EXCLUSIVE AESTHETIC WALLPAPER ENGINE */}
-        <WallpaperSection />
-
-        {/* BENCHMARK COMPARISON SECTION */}
-        <ComparisonSection />
-
         {/* REAL-WORLD USE CASES */}
         <UseCasesSection />
-
-        {/* COMMUNITY PRAISE & TESTIMONIALS */}
-        <TestimonialsSection />
 
         {/* LISENSI SECTION */}
         <PricingSection />

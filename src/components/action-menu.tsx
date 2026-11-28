@@ -4,6 +4,8 @@ import React, { useState, useRef, useEffect } from "react";
 import { Sun, Moon, Monitor, ChevronDown, ArrowRight, MessageSquare, HelpCircle, ExternalLink } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLanguage } from "@/lib/i18n";
+import { getTrayWindowsApiUrl } from "@/lib/tray-windows-api";
+import { createClient } from "@/lib/supabase/client";
 import { IndonesiaFlag, EnglishFlag } from "./flag-icons";
 
 export function ActionMenu({ isMobile = false }: { isMobile?: boolean }) {
@@ -12,21 +14,60 @@ export function ActionMenu({ isMobile = false }: { isMobile?: boolean }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const dashboardUrl = process.env.NEXT_PUBLIC_DASHBOARD_URL || "https://dulpansr.co/dashboard";
-  const contactUrl = process.env.NEXT_PUBLIC_CONTACT_URL || "https://dulpansr.co/contact";
+  const dashboardUrl = getTrayWindowsApiUrl("/dashboard/lisensi");
+  const contactUrl = getTrayWindowsApiUrl("/contact");
 
   useEffect(() => {
     setMounted(true);
+    let active = true;
+
     try {
-      const hasToken =
-        document.cookie.includes("auth_token=") ||
-        document.cookie.includes("session=") ||
-        localStorage.getItem("auth_token") !== null ||
-        localStorage.getItem("user_logged_in") === "true";
-      setIsLoggedIn(hasToken);
-    } catch {}
+      const supabase = createClient();
+      const refreshAuthState = async () => {
+        const { data, error } = await supabase.auth.getUser();
+        if (error) throw error;
+        if (active) {
+          setIsLoggedIn(Boolean(data.user));
+          setAuthReady(true);
+        }
+      };
+      const syncAuthState = () => {
+        if (document.visibilityState === "hidden") return;
+        void refreshAuthState().catch((error: unknown) => {
+          console.error("Could not refresh the landing-page sign-in state.", error);
+          if (active) {
+            setIsLoggedIn(false);
+            setAuthReady(true);
+          }
+        });
+      };
+      const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+        if (active) {
+          setIsLoggedIn(Boolean(session?.user));
+          setAuthReady(true);
+        }
+      });
+
+      window.addEventListener("focus", syncAuthState);
+      document.addEventListener("visibilitychange", syncAuthState);
+      syncAuthState();
+
+      return () => {
+        active = false;
+        subscription.unsubscribe();
+        window.removeEventListener("focus", syncAuthState);
+        document.removeEventListener("visibilitychange", syncAuthState);
+      };
+    } catch (error) {
+      console.error("Could not initialize landing-page sign-in state.", error);
+      setAuthReady(true);
+      return () => {
+        active = false;
+      };
+    }
   }, []);
 
   useEffect(() => {
@@ -47,7 +88,7 @@ export function ActionMenu({ isMobile = false }: { isMobile?: boolean }) {
     ? "Mulai Sekarang"
     : "Get Started";
 
-  if (!mounted) {
+  if (!mounted || !authReady) {
     return <div className="h-9 w-32 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 animate-pulse" />;
   }
 
